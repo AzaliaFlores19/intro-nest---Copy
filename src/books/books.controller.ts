@@ -22,16 +22,17 @@ export class BooksController {
   getAllBooks(): any {
     return this.booksService.getBooks();
   }
+  
+  @Get('by-title/:title')
+  getBookByTitle(@Param('title') title: string) {
+    return this.booksService.getBookByTitle(title);
+  }
 
   @Get(':id')
   getBookById(@Param('id') id: string) {
     return this.booksService.getBookById(id);
   }
 
-  @Get()
-  getBookByTitle(@Query('title') title: string) {
-    return this.booksService.getBookByTitle(title);
-  }
 
   @Delete(':id')
   deleteBook(@Param('id') id: string) {
